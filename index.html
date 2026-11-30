@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Récap ventes · Chalet Copains</title>
+<meta name="theme-color" content="#fde4d7">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Récap chalet">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  html, body { margin: 0; height: 100%; background: #fde4d7; overflow: hidden; }
+  iframe { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; bottom: 0; width: 100%; height: calc(100% - env(safe-area-inset-top, 0px)); border: 0; display: block; }
+</style>
+</head>
+<body>
+<!--
+  Page d'entrée « Récap ventes » du Chalet Copains (même principe que Photo BL et la pointeuse).
+  Elle affiche la page Apps Script « Récap ventes Chalet » à l'intérieur de cette page :
+  Google ne montre alors plus son bandeau « Cette application a été créée par un utilisateur de Google Apps Script ».
+  La clé personnelle (?t=...) de l'adresse est transmise telle quelle à la page Apps Script (sans elle : « Lien invalide »).
+  Aucune donnée ni clé dans ce dépôt. Si la page est redéployée sous une NOUVELLE adresse, changer RECAP ci-dessous.
+-->
+<iframe id="app" title="Récap ventes"></iframe>
+<script>
+  var RECAP = 'https://script.google.com/macros/s/AKfycbxtAB9O5iIYLKAeJ-_yoXqz1g0iPlad_NptOvg8aulhL1JHa47bPgB8Yq5BvidwIfpH/exec';
+  var t = new URLSearchParams(location.search).get('t') || '';
+  document.getElementById('app').src = RECAP + (t ? '?t=' + encodeURIComponent(t) : '');
+</script>
+</body>
+</html>
